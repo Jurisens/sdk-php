@@ -1,0 +1,19 @@
+{
+  "name": "jurisens/sdk-php",
+  "description": "Typed REST client for French law",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "ext-curl": "*",
+    "ext-mbstring": "*",
+    "guzzlehttp/guzzle": "^7.4.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "Jurisens\\": [
+        "src/",
+        "generated/src/"
+      ]
+    }
+  }
+}
