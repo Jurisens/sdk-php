@@ -1907,6 +1907,7 @@
                     "ca",
                     "tj",
                     "tcom",
+                    "cph",
                     "constit",
                     "tc",
                     "cjeu",
@@ -2467,6 +2468,7 @@
               "ca",
               "tj",
               "tcom",
+              "cph",
               "constit",
               "tc",
               "cjeu",
@@ -3270,6 +3272,1848 @@
           }
         ],
         "description": "A notice of the DGFiP withdrawing a whole document of the BOFiP-Impôts"
+      },
+      "WorkReading": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/DoctrineReading"
+          },
+          {
+            "$ref": "#/components/schemas/SectionReading"
+          },
+          {
+            "$ref": "#/components/schemas/TextReading"
+          },
+          {
+            "$ref": "#/components/schemas/ArticleReading"
+          },
+          {
+            "$ref": "#/components/schemas/DecisionReading"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "doctrine": "#/components/schemas/DoctrineReading",
+            "section": "#/components/schemas/SectionReading",
+            "text": "#/components/schemas/TextReading",
+            "article": "#/components/schemas/ArticleReading",
+            "decision": "#/components/schemas/DecisionReading"
+          }
+        }
+      },
+      "DoctrineReading": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PublishedDoctrineReading"
+          },
+          {
+            "$ref": "#/components/schemas/WithdrawnDoctrineReading"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "state",
+          "mapping": {
+            "published": "#/components/schemas/PublishedDoctrineReading",
+            "withdrawn": "#/components/schemas/WithdrawnDoctrineReading"
+          }
+        }
+      },
+      "PublishedDoctrineReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "doctrine"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            },
+            "description": "The documents whose plan holds it, outermost first"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "published"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "description": "The reference to this publication, including its HAL version for academic doctrine"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          },
+          "publication": {
+            "$ref": "#/components/schemas/ReadingPublication"
+          },
+          "toc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TocEntry"
+            },
+            "description": "Absent when depth is 0"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "identifiers",
+          "ancestors",
+          "asOf",
+          "state",
+          "citation",
+          "version",
+          "publication"
+        ]
+      },
+      "ReadingVersion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validTo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "toBeSet": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "start",
+              "end",
+              null
+            ],
+            "description": "The bound waiting on a date the law leaves to a decree: a start leaves the version without validity, an end leaves it open"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_force",
+              "ended",
+              "future",
+              "never_in_force",
+              "published"
+            ]
+          },
+          "endReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endReasonLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "officialUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "$ref": "#/components/schemas/ReadingContent"
+          }
+        },
+        "required": [
+          "id",
+          "identifiers",
+          "number",
+          "validFrom",
+          "validTo",
+          "toBeSet",
+          "status",
+          "endReason",
+          "endReasonLabel",
+          "officialUrl",
+          "content"
+        ]
+      },
+      "ReadingContent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UnavailableContent"
+          },
+          {
+            "$ref": "#/components/schemas/ContainerContent"
+          },
+          {
+            "$ref": "#/components/schemas/FullContent"
+          },
+          {
+            "$ref": "#/components/schemas/OutlineContent"
+          },
+          {
+            "$ref": "#/components/schemas/OversizedContent"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "unavailable": "#/components/schemas/UnavailableContent",
+            "container": "#/components/schemas/ContainerContent",
+            "full": "#/components/schemas/FullContent",
+            "outline": "#/components/schemas/OutlineContent",
+            "too_long": "#/components/schemas/OversizedContent"
+          }
+        }
+      },
+      "UnavailableContent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "ContainerContent": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "container"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "description": "Only a title. Follow the IDs in toc to read the contents."
+      },
+      "FullContent": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "Citation handle of the whole content"
+          },
+          "characters": {
+            "type": "integer",
+            "description": "Unicode code points in the complete readable text"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "full"
+            ]
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "characters",
+          "kind",
+          "text"
+        ]
+      },
+      "OutlineContent": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "Citation handle of the whole content"
+          },
+          "characters": {
+            "type": "integer",
+            "description": "Unicode code points in the complete readable text"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "outline"
+            ]
+          }
+        },
+        "required": [
+          "handle",
+          "characters",
+          "kind"
+        ]
+      },
+      "OversizedContent": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "Citation handle of the whole content"
+          },
+          "characters": {
+            "type": "integer",
+            "description": "Unicode code points in the complete readable text"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "too_long"
+            ]
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "handle",
+          "characters",
+          "kind",
+          "limit",
+          "hint"
+        ]
+      },
+      "ReadingPublication": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/BofipPublication"
+          },
+          {
+            "$ref": "#/components/schemas/BossPublication"
+          },
+          {
+            "$ref": "#/components/schemas/HalReadingPublication"
+          },
+          {
+            "$ref": "#/components/schemas/WrittenQuestionPublication"
+          },
+          {
+            "$ref": "#/components/schemas/MinisterialAnswerPublication"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "origin",
+          "mapping": {
+            "bofip": "#/components/schemas/BofipPublication",
+            "boss": "#/components/schemas/BossPublication",
+            "hal": "#/components/schemas/HalReadingPublication",
+            "written_question": "#/components/schemas/WrittenQuestionPublication",
+            "ministerial_answer": "#/components/schemas/MinisterialAnswerPublication"
+          }
+        }
+      },
+      "HalReadingPublication": {
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "enum": [
+              "hal"
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "journal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "year": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "authors",
+          "journal",
+          "year",
+          "title"
+        ]
+      },
+      "WithdrawnDoctrineReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "doctrine"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            },
+            "description": "The documents whose plan holds it, outermost first"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "withdrawn"
+            ]
+          },
+          "citation": {
+            "type": "string",
+            "description": "Its code, as decisions cite it: \"BOI-PAT-ISF-50-10\""
+          },
+          "notice": {
+            "$ref": "#/components/schemas/DoctrineNotice"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "identifiers",
+          "ancestors",
+          "asOf",
+          "state",
+          "citation",
+          "notice"
+        ]
+      },
+      "SectionReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Code civil, art. 1240\", with \"(rédaction applicable au …)\" when as_of is not today"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            }
+          },
+          "pendingAmendments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingAmendment"
+            }
+          },
+          "nextChangeOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first date after as_of where a version of the work starts or ends, for a text one of its articles or sections too"
+          },
+          "changeToBeSet": {
+            "type": "boolean",
+            "description": "Whether a version of the work, for a text one of its articles or sections too, starts or ends at a date to be set by decree"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "section"
+            ]
+          },
+          "toc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TocEntry"
+            },
+            "description": "Absent when depth is 0"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "citation",
+          "identifiers",
+          "ancestors",
+          "pendingAmendments",
+          "nextChangeOn",
+          "changeToBeSet",
+          "asOf",
+          "kind",
+          "version"
+        ]
+      },
+      "TextReading": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StandardTextReading"
+          },
+          {
+            "$ref": "#/components/schemas/CompanyAgreementReading"
+          },
+          {
+            "$ref": "#/components/schemas/AdministrativeCircularReading"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "nature",
+          "mapping": {
+            "constitution": "#/components/schemas/StandardTextReading",
+            "constitutional_law": "#/components/schemas/StandardTextReading",
+            "organic_law": "#/components/schemas/StandardTextReading",
+            "law": "#/components/schemas/StandardTextReading",
+            "ordinance": "#/components/schemas/StandardTextReading",
+            "decree_law": "#/components/schemas/StandardTextReading",
+            "decree": "#/components/schemas/StandardTextReading",
+            "order": "#/components/schemas/StandardTextReading",
+            "code": "#/components/schemas/StandardTextReading",
+            "deliberation": "#/components/schemas/StandardTextReading",
+            "decision": "#/components/schemas/StandardTextReading",
+            "opinion": "#/components/schemas/StandardTextReading",
+            "public_service_agreement": "#/components/schemas/StandardTextReading",
+            "declaration": "#/components/schemas/StandardTextReading",
+            "convention": "#/components/schemas/StandardTextReading",
+            "circular": "#/components/schemas/StandardTextReading",
+            "report": "#/components/schemas/StandardTextReading",
+            "regulation": "#/components/schemas/StandardTextReading",
+            "instruction": "#/components/schemas/StandardTextReading",
+            "recommendation": "#/components/schemas/StandardTextReading",
+            "referral": "#/components/schemas/StandardTextReading",
+            "observation": "#/components/schemas/StandardTextReading",
+            "exequatur": "#/components/schemas/StandardTextReading",
+            "vocabulary": "#/components/schemas/StandardTextReading",
+            "parliamentary_information": "#/components/schemas/StandardTextReading",
+            "miscellaneous_information": "#/components/schemas/StandardTextReading",
+            "eu_directive": "#/components/schemas/StandardTextReading",
+            "eu_regulation": "#/components/schemas/StandardTextReading",
+            "eu_decision": "#/components/schemas/StandardTextReading",
+            "eu_act": "#/components/schemas/StandardTextReading",
+            "eu_treaty": "#/components/schemas/StandardTextReading",
+            "collective_agreement": "#/components/schemas/StandardTextReading",
+            "agreement": "#/components/schemas/StandardTextReading",
+            "agreement_amendment": "#/components/schemas/StandardTextReading",
+            "company_agreement": "#/components/schemas/CompanyAgreementReading",
+            "administrative_circular": "#/components/schemas/AdministrativeCircularReading",
+            "other": "#/components/schemas/StandardTextReading"
+          }
+        }
+      },
+      "StandardTextReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Code civil, art. 1240\", with \"(rédaction applicable au …)\" when as_of is not today"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            }
+          },
+          "pendingAmendments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingAmendment"
+            }
+          },
+          "nextChangeOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first date after as_of where a version of the work starts or ends, for a text one of its articles or sections too"
+          },
+          "changeToBeSet": {
+            "type": "boolean",
+            "description": "Whether a version of the work, for a text one of its articles or sections too, starts or ends at a date to be set by decree"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "nature": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "constitution",
+              "constitutional_law",
+              "organic_law",
+              "law",
+              "ordinance",
+              "decree_law",
+              "decree",
+              "order",
+              "code",
+              "deliberation",
+              "decision",
+              "opinion",
+              "public_service_agreement",
+              "declaration",
+              "convention",
+              "circular",
+              "report",
+              "regulation",
+              "instruction",
+              "recommendation",
+              "referral",
+              "observation",
+              "exequatur",
+              "vocabulary",
+              "parliamentary_information",
+              "miscellaneous_information",
+              "eu_directive",
+              "eu_regulation",
+              "eu_decision",
+              "eu_act",
+              "eu_treaty",
+              "collective_agreement",
+              "agreement",
+              "agreement_amendment",
+              "other",
+              null
+            ]
+          },
+          "publication": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "signedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publishedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "rubric": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "nominative": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "number",
+              "nor",
+              "signedOn",
+              "publishedOn",
+              "rubric",
+              "nominative"
+            ],
+            "description": "Null for a text the JO did not publish as such, a code"
+          },
+          "toc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TocEntry"
+            },
+            "description": "Absent when depth is 0"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "citation",
+          "identifiers",
+          "ancestors",
+          "pendingAmendments",
+          "nextChangeOn",
+          "changeToBeSet",
+          "asOf",
+          "kind",
+          "nature",
+          "publication",
+          "version"
+        ]
+      },
+      "CompanyAgreementReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Code civil, art. 1240\", with \"(rédaction applicable au …)\" when as_of is not today"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            }
+          },
+          "pendingAmendments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingAmendment"
+            }
+          },
+          "nextChangeOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first date after as_of where a version of the work starts or ends, for a text one of its articles or sections too"
+          },
+          "changeToBeSet": {
+            "type": "boolean",
+            "description": "Whether a version of the work, for a text one of its articles or sections too, starts or ends at a date to be set by decree"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "company_agreement"
+            ]
+          },
+          "agreement": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "number": {
+                "type": "string"
+              },
+              "company": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "siret": {
+                "type": "string"
+              },
+              "idcc": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "themes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "label"
+                  ]
+                }
+              },
+              "partial": {
+                "type": "boolean",
+                "description": "The source flags a partial publication"
+              },
+              "signedOn": {
+                "type": "string"
+              },
+              "filedOn": {
+                "type": "string"
+              },
+              "disseminatedOn": {
+                "type": "string"
+              },
+              "updatedOn": {
+                "type": "string"
+              },
+              "effectiveOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "endsOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "branch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkSummary"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "number",
+              "company",
+              "siret",
+              "idcc",
+              "themes",
+              "partial",
+              "signedOn",
+              "filedOn",
+              "disseminatedOn",
+              "updatedOn",
+              "effectiveOn",
+              "endsOn",
+              "branch"
+            ]
+          },
+          "toc": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TocEntry"
+            },
+            "description": "Absent when depth is 0"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "citation",
+          "identifiers",
+          "ancestors",
+          "pendingAmendments",
+          "nextChangeOn",
+          "changeToBeSet",
+          "asOf",
+          "kind",
+          "nature",
+          "agreement",
+          "version"
+        ]
+      },
+      "AdministrativeCircularReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Code civil, art. 1240\", with \"(rédaction applicable au …)\" when as_of is not today"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            }
+          },
+          "pendingAmendments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingAmendment"
+            }
+          },
+          "nextChangeOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first date after as_of where a version of the work starts or ends, for a text one of its articles or sections too"
+          },
+          "changeToBeSet": {
+            "type": "boolean",
+            "description": "Whether a version of the work, for a text one of its articles or sections too, starts or ends at a date to be set by decree"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text"
+            ]
+          },
+          "nature": {
+            "type": "string",
+            "enum": [
+              "administrative_circular"
+            ]
+          },
+          "circular": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "number": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "nor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "signedOn": {
+                "type": "string"
+              },
+              "filedOn": {
+                "type": "string"
+              },
+              "publishedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "effectiveOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "summary": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "opposable": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "opposableOn": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "number",
+              "nor",
+              "signedOn",
+              "filedOn",
+              "publishedOn",
+              "effectiveOn",
+              "summary",
+              "opposable",
+              "opposableOn"
+            ]
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "citation",
+          "identifiers",
+          "ancestors",
+          "pendingAmendments",
+          "nextChangeOn",
+          "changeToBeSet",
+          "asOf",
+          "kind",
+          "nature",
+          "circular",
+          "version"
+        ]
+      },
+      "ArticleReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Code civil, art. 1240\", with \"(rédaction applicable au …)\" when as_of is not today"
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "version": {
+            "$ref": "#/components/schemas/ReadingVersion"
+          },
+          "ancestors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkSummary"
+            }
+          },
+          "pendingAmendments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingAmendment"
+            }
+          },
+          "nextChangeOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The first date after as_of where a version of the work starts or ends, for a text one of its articles or sections too"
+          },
+          "changeToBeSet": {
+            "type": "boolean",
+            "description": "Whether a version of the work, for a text one of its articles or sections too, starts or ends at a date to be set by decree"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            },
+            "description": "Absent unless include=relations"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "article"
+            ]
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The article before it in the plan of its text"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WorkSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The article after it in the plan of its text"
+          },
+          "nextChange": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ArticleAmended"
+              },
+              {
+                "$ref": "#/components/schemas/ArticleRepealed"
+              },
+              {
+                "$ref": "#/components/schemas/ArticleRenumbered"
+              },
+              {
+                "$ref": "#/components/schemas/ArticleEntryIntoForce"
+              },
+              {
+                "$ref": "#/components/schemas/ArticleEnded"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What happens to the article on nextChangeOn, or at the date to be set; null when nothing changes"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "citation",
+          "identifiers",
+          "version",
+          "ancestors",
+          "pendingAmendments",
+          "nextChangeOn",
+          "changeToBeSet",
+          "asOf",
+          "kind",
+          "previous",
+          "next",
+          "nextChange"
+        ]
+      },
+      "DecisionReading": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "decision"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "citation": {
+            "type": "string",
+            "description": "As law reviews cite it: \"Cass. 1re civ., 9 juin 2021, n° 19-21.770, publié au Bulletin\""
+          },
+          "identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "scheme",
+                "value"
+              ]
+            }
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DecisionReadingDetails"
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RelationGroup"
+            }
+          },
+          "asOf": {
+            "type": "string",
+            "description": "The legal date applied: as_of, else today in Paris"
+          },
+          "knownAt": {
+            "type": "string",
+            "description": "Knowledge time if known_at was supplied"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "label",
+          "citation",
+          "identifiers",
+          "decision",
+          "asOf"
+        ]
+      },
+      "DecisionReadingDetails": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "sourceLabel": {
+            "type": "string"
+          },
+          "recordedFrom": {
+            "type": "string"
+          },
+          "ecli": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "court": {
+            "type": "string",
+            "enum": [
+              "cc",
+              "ca",
+              "tj",
+              "tcom",
+              "cph",
+              "constit",
+              "tc",
+              "cjeu",
+              "egc",
+              "ce",
+              "caa",
+              "ta",
+              "echr",
+              "other"
+            ]
+          },
+          "courtLabel": {
+            "type": "string",
+            "description": "The seat when known: \"Cour d'appel de Paris\""
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locationLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chamber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "plenary_assembly",
+              "mixed_chamber",
+              "joint_chambers",
+              "civil",
+              "civil_1",
+              "civil_2",
+              "civil_3",
+              "commercial",
+              "social",
+              "criminal",
+              "first_president",
+              "opinion",
+              "detention_compensation",
+              "revision_commission",
+              "revision_court",
+              "review_commission",
+              "parole_court",
+              "other",
+              null
+            ]
+          },
+          "chamberLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chamberName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "formation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "plenary",
+              "mixed",
+              "section",
+              "restricted",
+              "restricted_reasoned",
+              "restricted_summary",
+              null
+            ]
+          },
+          "formationLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nature": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "judgment",
+              "order",
+              "opinion",
+              "decision",
+              null
+            ]
+          },
+          "natureLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "solution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "solutionFamily": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "dismissal",
+              "cassation",
+              "partial_cassation",
+              "inadmissibility",
+              "non_admission",
+              "withdrawal",
+              "affirmance",
+              "partial_reversal",
+              "reversal",
+              "granted",
+              "partially_granted",
+              "claims_rejected",
+              "other",
+              null
+            ]
+          },
+          "solutionFamilyLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedOn": {
+            "type": "string"
+          },
+          "caseNumbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "publication": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "enum": [
+                "bulletin",
+                "report",
+                "letter",
+                "press_release",
+                "lebon",
+                "lebon_tables",
+                "noted",
+                "unpublished",
+                "parties_only"
+              ]
+            }
+          },
+          "publicationLabels": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "appealedCourt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "appealedDecidedOn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lawyers": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summaries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "number": {
+                  "type": "string"
+                },
+                "titles": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "text": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "text"
+                    ]
+                  }
+                },
+                "analysis": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "number",
+                "titles",
+                "analysis"
+              ]
+            }
+          },
+          "legislationReferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caseLawReferences": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zones": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "number"
+                  },
+                  "end": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ]
+              }
+            },
+            "description": "Offsets in content.text: the zones of the channel content is read from, else those its headings open"
+          },
+          "nac": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "themes": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "officialUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content": {
+            "$ref": "#/components/schemas/ReadingContent"
+          },
+          "contentSource": {
+            "type": "string",
+            "description": "The channel content is read from"
+          },
+          "chronology": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChronologyStep"
+            },
+            "description": "The decisions of the case by date, this one included (current)"
+          },
+          "contentRecordedFrom": {
+            "type": "string",
+            "description": "When the revision from contentSource became known"
+          }
+        },
+        "required": [
+          "source",
+          "sourceLabel",
+          "recordedFrom",
+          "ecli",
+          "court",
+          "courtLabel",
+          "location",
+          "locationLabel",
+          "chamber",
+          "chamberLabel",
+          "chamberName",
+          "formation",
+          "formationLabel",
+          "nature",
+          "natureLabel",
+          "solution",
+          "solutionFamily",
+          "solutionFamilyLabel",
+          "decidedOn",
+          "caseNumbers",
+          "publication",
+          "publicationLabels",
+          "appealedCourt",
+          "appealedDecidedOn",
+          "lawyers",
+          "summaries",
+          "legislationReferences",
+          "caseLawReferences",
+          "zones",
+          "nac",
+          "themes",
+          "officialUrl",
+          "content",
+          "contentSource",
+          "chronology",
+          "contentRecordedFrom"
+        ]
       },
       "FilterResult": {
         "type": "object",
@@ -4332,6 +6176,509 @@
           "before",
           "after",
           "officialUrl"
+        ]
+      },
+      "RangePage": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "description": "Zero-based UTF-16 position in the whole readable text"
+          },
+          "end": {
+            "type": "integer",
+            "description": "Exclusive end in UTF-16 code units"
+          },
+          "text": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "description": "Citation handle for exactly this text"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Handle of the unread remainder, null at the end"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text",
+          "handle",
+          "next"
+        ]
+      },
+      "RangeProblem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Problem"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "invalid_offset",
+                  "zone_not_found",
+                  "limit_too_small"
+                ]
+              }
+            },
+            "required": [
+              "code"
+            ]
+          }
+        ]
+      },
+      "OffsetTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "offset"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "description": "Handle of the document or extract to read"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Zero-based UTF-16 position in the whole readable text"
+          }
+        },
+        "required": [
+          "kind",
+          "handle",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "CitationTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "citation"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "description": "Handle of the document or extract to read"
+          }
+        },
+        "required": [
+          "kind",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "ZoneTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "zone"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "description": "Handle of the document or extract to read"
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Key from decision.zones"
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "default": 0,
+            "description": "Zero-based occurrence in this zone"
+          }
+        },
+        "required": [
+          "kind",
+          "handle",
+          "zone"
+        ],
+        "additionalProperties": false
+      },
+      "ContinuationTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "continue"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "description": "The previous page’s next handle"
+          }
+        },
+        "required": [
+          "kind",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "LegalRange": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PassageRangePage"
+          },
+          {
+            "$ref": "#/components/schemas/ArticleRangePage"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "passage": "#/components/schemas/PassageRangePage",
+            "articles": "#/components/schemas/ArticleRangePage"
+          }
+        }
+      },
+      "PassageRangePage": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "passage"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "description": "Zero-based UTF-16 position in the whole readable text"
+          },
+          "end": {
+            "type": "integer",
+            "description": "Exclusive end in UTF-16 code units"
+          },
+          "text": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "description": "Citation handle for exactly this text"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Handle of the unread remainder, null at the end"
+          }
+        },
+        "required": [
+          "kind",
+          "start",
+          "end",
+          "text",
+          "handle",
+          "next"
+        ]
+      },
+      "ArticleRangePage": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "articles"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…)"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date"
+          },
+          "knownAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "string",
+                "format": "date-time"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleRangeItem"
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for the following articles, null at the end"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "asOf",
+          "knownAt",
+          "items",
+          "next"
+        ]
+      },
+      "ArticleRangeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ArticlePassage"
+          },
+          {
+            "$ref": "#/components/schemas/UnavailableArticle"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "passage": "#/components/schemas/ArticlePassage",
+            "unavailable": "#/components/schemas/UnavailableArticle"
+          }
+        }
+      },
+      "ArticlePassage": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "passage"
+            ]
+          },
+          "start": {
+            "type": "integer",
+            "description": "Zero-based UTF-16 position in the whole readable text"
+          },
+          "end": {
+            "type": "integer",
+            "description": "Exclusive end in UTF-16 code units"
+          },
+          "text": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "description": "Citation handle for exactly this text"
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Handle of the unread remainder, null at the end"
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "label",
+          "version",
+          "kind",
+          "start",
+          "end",
+          "text",
+          "handle",
+          "next"
+        ]
+      },
+      "UnavailableArticle": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "label",
+          "version",
+          "kind"
+        ]
+      },
+      "ArticlesTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "articles"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…)"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          },
+          "known_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "string",
+                "format": "date-time"
+              }
+            ],
+            "description": "Knowledge time (ISO date or timestamp), now by default"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "ArticleContinuationTarget": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "continue_articles"
+            ]
+          },
+          "cursor": {
+            "type": "string",
+            "description": "The article page’s next cursor, including its scope and dates"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 10
+          }
+        },
+        "required": [
+          "kind",
+          "cursor"
+        ],
+        "additionalProperties": false
+      },
+      "DocumentMatches": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DocumentMatch"
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor of the next page, null at the end"
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ]
+      },
+      "DocumentMatch": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "integer",
+            "description": "Zero-based UTF-16 position in the whole readable text"
+          },
+          "end": {
+            "type": "integer",
+            "description": "Exclusive end in UTF-16 code units"
+          },
+          "text": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string",
+            "description": "Citation handle for exactly this text"
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text",
+          "handle",
+          "before",
+          "after"
         ]
       },
       "QuoteVerdict": {
@@ -5926,6 +8273,7 @@
                     "ca",
                     "tj",
                     "tcom",
+                    "cph",
                     "constit",
                     "tc",
                     "cjeu",
@@ -5937,7 +8285,7 @@
                     "other"
                   ]
                 },
-                "description": "cc = Cour de cassation, ca = Cours d'appel, tj = Tribunaux judiciaires, tcom = Tribunaux de commerce, constit = Conseil constitutionnel, tc = Tribunal des conflits, cjeu = Cour de justice de l'Union européenne, egc = Tribunal de l'Union européenne, ce = Conseil d'État, caa = Cours administratives d'appel, ta = Tribunaux administratifs, echr = Cour européenne des droits de l’homme, other = Autres juridictions"
+                "description": "cc = Cour de cassation, ca = Cours d'appel, tj = Tribunaux judiciaires, tcom = Tribunaux de commerce, cph = Conseils de prud'hommes, constit = Conseil constitutionnel, tc = Tribunal des conflits, cjeu = Cour de justice de l'Union européenne, egc = Tribunal de l'Union européenne, ce = Conseil d'État, caa = Cours administratives d'appel, ta = Tribunaux administratifs, echr = Cour européenne des droits de l’homme, other = Autres juridictions"
               },
               "court_tree": {
                 "type": "array",
@@ -6622,6 +8970,163 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Work"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or unknown key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not in the base",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The identifier matches several decisions",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/works/{id}/read": {
+      "get": {
+        "operationId": "readWork",
+        "summary": "Read a work or browse its outline",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…)"
+            },
+            "required": true,
+            "description": "A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…)",
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "description": "Legal date, today by default"
+            },
+            "required": false,
+            "description": "Legal date, today by default",
+            "name": "as_of",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              ],
+              "description": "Knowledge time (ISO date or timestamp), now by default"
+            },
+            "required": false,
+            "description": "Knowledge time (ISO date or timestamp), now by default",
+            "name": "known_at",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 5,
+              "description": "Levels of a plan to list, 1 by default"
+            },
+            "required": false,
+            "description": "Levels of a plan to list, 1 by default",
+            "name": "depth",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relations"
+              ]
+            },
+            "required": false,
+            "name": "include",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "outline",
+                "full"
+              ],
+              "default": "auto",
+              "description": "Maximum readable characters: auto 15000, full 50000. Outline omits the text."
+            },
+            "required": false,
+            "description": "Maximum readable characters: auto 15000, full 50000. Outline omits the text.",
+            "name": "mode",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The reading",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkReading"
                 }
               }
             }
@@ -7606,6 +10111,395 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Passage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or unknown key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not in the base",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The stored content does not match the handle",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/passages/range": {
+      "post": {
+        "operationId": "readRange",
+        "summary": "Read a bounded passage on the revision named by a citation handle",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/OffsetTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/CitationTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ZoneTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ContinuationTarget"
+                      }
+                    ],
+                    "discriminator": {
+                      "propertyName": "kind",
+                      "mapping": {
+                        "offset": "#/components/schemas/OffsetTarget",
+                        "citation": "#/components/schemas/CitationTarget",
+                        "zone": "#/components/schemas/ZoneTarget",
+                        "continue": "#/components/schemas/ContinuationTarget"
+                      }
+                    }
+                  },
+                  "max_chars": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 15000,
+                    "default": 15000,
+                    "description": "Maximum Unicode code points in the passage"
+                  }
+                },
+                "required": [
+                  "target"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The passage and the handle for the remaining text",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or unknown key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not in the base",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The stored content does not match the handle",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid offset, absent zone or limit too small for one entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangeProblem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ranges": {
+      "post": {
+        "operationId": "readLegalRange",
+        "summary": "Read a passage or consecutive articles in plan order",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/OffsetTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/CitationTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ZoneTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ContinuationTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ArticlesTarget"
+                      },
+                      {
+                        "$ref": "#/components/schemas/ArticleContinuationTarget"
+                      }
+                    ],
+                    "discriminator": {
+                      "propertyName": "kind",
+                      "mapping": {
+                        "offset": "#/components/schemas/OffsetTarget",
+                        "citation": "#/components/schemas/CitationTarget",
+                        "zone": "#/components/schemas/ZoneTarget",
+                        "continue": "#/components/schemas/ContinuationTarget",
+                        "articles": "#/components/schemas/ArticlesTarget",
+                        "continue_articles": "#/components/schemas/ArticleContinuationTarget"
+                      }
+                    }
+                  },
+                  "max_chars": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 15000,
+                    "default": 15000,
+                    "description": "Maximum Unicode code points across the page"
+                  }
+                },
+                "required": [
+                  "target"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A bounded page with a proof for each passage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LegalRange"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or unknown key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not in the base",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Handle mismatch, ambiguous identifier or stale article cursor",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid offset, absent zone or limit too small for one entity",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangeProblem"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/passages/search": {
+      "post": {
+        "operationId": "searchInDocument",
+        "summary": "Find literal or RE2 matches in the whole revision named by a citation handle",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "handle": {
+                    "type": "string",
+                    "description": "Handle of the document or extract to read"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "literal",
+                      "regex"
+                    ],
+                    "default": "literal",
+                    "description": "Literal includes overlaps and treats whitespace runs alike. Regex finds non-overlapping RE2 matches."
+                  },
+                  "q": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "pattern": "\\S",
+                    "description": "Phrase or pattern without delimiters. Case is ignored, accents matter. Use (?-i) for case-sensitive regex. Each regex match must contain 1 to 1000 Unicode code points."
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "default": 20
+                  },
+                  "cursor": {
+                    "type": "string",
+                    "description": "The previous page’s next cursor for this handle, mode and q"
+                  }
+                },
+                "required": [
+                  "handle",
+                  "q"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Occurrences in reading order with context and a proof for each match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentMatches"
                 }
               }
             }

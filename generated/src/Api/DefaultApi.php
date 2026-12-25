@@ -105,10 +105,22 @@ class DefaultApi
         'lookupFilter' => [
             'application/json',
         ],
+        'readLegalRange' => [
+            'application/json',
+        ],
+        'readRange' => [
+            'application/json',
+        ],
+        'readWork' => [
+            'application/json',
+        ],
         'resolve' => [
             'application/json',
         ],
         'search' => [
+            'application/json',
+        ],
+        'searchInDocument' => [
             'application/json',
         ],
         'verifyQuote' => [
@@ -4266,6 +4278,1212 @@ class DefaultApi
     }
 
     /**
+     * Operation readLegalRange
+     *
+     * Read a passage or consecutive articles in plan order
+     *
+     * @param  \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request read_legal_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readLegalRange'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Jurisens\Model\PassageRangePage|\Jurisens\Model\ArticleRangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem
+     */
+    public function readLegalRange(
+        \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request,
+        string $contentType = self::contentTypes['readLegalRange'][0]
+    ): \Jurisens\Model\PassageRangePage|\Jurisens\Model\ArticleRangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem
+    {
+        list($response) = $this->readLegalRangeWithHttpInfo($read_legal_range_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation readLegalRangeWithHttpInfo
+     *
+     * Read a passage or consecutive articles in plan order
+     *
+     * @param  \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readLegalRange'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Jurisens\Model\PassageRangePage|\Jurisens\Model\ArticleRangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function readLegalRangeWithHttpInfo(
+        \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request,
+        string $contentType = self::contentTypes['readLegalRange'][0]
+    ): array
+    {
+        $request = $this->readLegalRangeRequest($read_legal_range_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\LegalRange',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\RangeProblem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Jurisens\Model\LegalRange',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\LegalRange',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\RangeProblem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation readLegalRangeAsync
+     *
+     * Read a passage or consecutive articles in plan order
+     *
+     * @param  \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readLegalRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readLegalRangeAsync(
+        \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request,
+        string $contentType = self::contentTypes['readLegalRange'][0]
+    ): PromiseInterface
+    {
+        return $this->readLegalRangeAsyncWithHttpInfo($read_legal_range_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation readLegalRangeAsyncWithHttpInfo
+     *
+     * Read a passage or consecutive articles in plan order
+     *
+     * @param  \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readLegalRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readLegalRangeAsyncWithHttpInfo(
+        \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request,
+        string $contentType = self::contentTypes['readLegalRange'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Jurisens\Model\LegalRange';
+        $request = $this->readLegalRangeRequest($read_legal_range_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'readLegalRange'
+     *
+     * @param  \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readLegalRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function readLegalRangeRequest(
+        \Jurisens\Model\ReadLegalRangeRequest $read_legal_range_request,
+        string $contentType = self::contentTypes['readLegalRange'][0]
+    ): Request
+    {
+        // verify the required parameter 'read_legal_range_request' is set
+        if ($read_legal_range_request === null || (is_array($read_legal_range_request) && count($read_legal_range_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $read_legal_range_request when calling readLegalRange'
+            );
+        }
+
+        $resourcePath = '/v1/ranges';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($read_legal_range_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($read_legal_range_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $read_legal_range_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation readRange
+     *
+     * Read a bounded passage on the revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\ReadRangeRequest $read_range_request read_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readRange'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Jurisens\Model\RangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem
+     */
+    public function readRange(
+        \Jurisens\Model\ReadRangeRequest $read_range_request,
+        string $contentType = self::contentTypes['readRange'][0]
+    ): \Jurisens\Model\RangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem
+    {
+        list($response) = $this->readRangeWithHttpInfo($read_range_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation readRangeWithHttpInfo
+     *
+     * Read a bounded passage on the revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\ReadRangeRequest $read_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readRange'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Jurisens\Model\RangePage|\Jurisens\Model\Problem|\Jurisens\Model\RangeProblem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function readRangeWithHttpInfo(
+        \Jurisens\Model\ReadRangeRequest $read_range_request,
+        string $contentType = self::contentTypes['readRange'][0]
+    ): array
+    {
+        $request = $this->readRangeRequest($read_range_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\RangePage',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\RangeProblem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Jurisens\Model\RangePage',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\RangePage',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\RangeProblem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation readRangeAsync
+     *
+     * Read a bounded passage on the revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\ReadRangeRequest $read_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readRangeAsync(
+        \Jurisens\Model\ReadRangeRequest $read_range_request,
+        string $contentType = self::contentTypes['readRange'][0]
+    ): PromiseInterface
+    {
+        return $this->readRangeAsyncWithHttpInfo($read_range_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation readRangeAsyncWithHttpInfo
+     *
+     * Read a bounded passage on the revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\ReadRangeRequest $read_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readRangeAsyncWithHttpInfo(
+        \Jurisens\Model\ReadRangeRequest $read_range_request,
+        string $contentType = self::contentTypes['readRange'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Jurisens\Model\RangePage';
+        $request = $this->readRangeRequest($read_range_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'readRange'
+     *
+     * @param  \Jurisens\Model\ReadRangeRequest $read_range_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readRange'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function readRangeRequest(
+        \Jurisens\Model\ReadRangeRequest $read_range_request,
+        string $contentType = self::contentTypes['readRange'][0]
+    ): Request
+    {
+        // verify the required parameter 'read_range_request' is set
+        if ($read_range_request === null || (is_array($read_range_request) && count($read_range_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $read_range_request when calling readRange'
+            );
+        }
+
+        $resourcePath = '/v1/passages/range';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($read_range_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($read_range_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $read_range_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation readWork
+     *
+     * Read a work or browse its outline
+     *
+     * @param  string $id A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…) (required)
+     * @param  string|null $as_of Legal date, today by default (optional)
+     * @param  string|null $known_at Knowledge time (ISO date or timestamp), now by default (optional)
+     * @param  int|null $depth Levels of a plan to list, 1 by default (optional)
+     * @param  string|null $include include (optional)
+     * @param  string|null $mode Maximum readable characters: auto 15000, full 50000. Outline omits the text. (optional, default to 'auto')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readWork'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Jurisens\Model\PublishedDoctrineReading|\Jurisens\Model\WithdrawnDoctrineReading|\Jurisens\Model\SectionReading|\Jurisens\Model\StandardTextReading|\Jurisens\Model\CompanyAgreementReading|\Jurisens\Model\AdministrativeCircularReading|\Jurisens\Model\ArticleReading|\Jurisens\Model\DecisionReading|\Jurisens\Model\Problem
+     */
+    public function readWork(
+        string $id,
+        ?string $as_of = null,
+        ?string $known_at = null,
+        ?int $depth = null,
+        ?string $include = null,
+        ?string $mode = 'auto',
+        string $contentType = self::contentTypes['readWork'][0]
+    ): \Jurisens\Model\PublishedDoctrineReading|\Jurisens\Model\WithdrawnDoctrineReading|\Jurisens\Model\SectionReading|\Jurisens\Model\StandardTextReading|\Jurisens\Model\CompanyAgreementReading|\Jurisens\Model\AdministrativeCircularReading|\Jurisens\Model\ArticleReading|\Jurisens\Model\DecisionReading|\Jurisens\Model\Problem
+    {
+        list($response) = $this->readWorkWithHttpInfo($id, $as_of, $known_at, $depth, $include, $mode, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation readWorkWithHttpInfo
+     *
+     * Read a work or browse its outline
+     *
+     * @param  string $id A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…) (required)
+     * @param  string|null $as_of Legal date, today by default (optional)
+     * @param  string|null $known_at Knowledge time (ISO date or timestamp), now by default (optional)
+     * @param  int|null $depth Levels of a plan to list, 1 by default (optional)
+     * @param  string|null $include (optional)
+     * @param  string|null $mode Maximum readable characters: auto 15000, full 50000. Outline omits the text. (optional, default to 'auto')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readWork'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Jurisens\Model\PublishedDoctrineReading|\Jurisens\Model\WithdrawnDoctrineReading|\Jurisens\Model\SectionReading|\Jurisens\Model\StandardTextReading|\Jurisens\Model\CompanyAgreementReading|\Jurisens\Model\AdministrativeCircularReading|\Jurisens\Model\ArticleReading|\Jurisens\Model\DecisionReading|\Jurisens\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function readWorkWithHttpInfo(
+        string $id,
+        ?string $as_of = null,
+        ?string $known_at = null,
+        ?int $depth = null,
+        ?string $include = null,
+        ?string $mode = 'auto',
+        string $contentType = self::contentTypes['readWork'][0]
+    ): array
+    {
+        $request = $this->readWorkRequest($id, $as_of, $known_at, $depth, $include, $mode, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\WorkReading',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Jurisens\Model\WorkReading',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\WorkReading',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation readWorkAsync
+     *
+     * Read a work or browse its outline
+     *
+     * @param  string $id A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…) (required)
+     * @param  string|null $as_of Legal date, today by default (optional)
+     * @param  string|null $known_at Knowledge time (ISO date or timestamp), now by default (optional)
+     * @param  int|null $depth Levels of a plan to list, 1 by default (optional)
+     * @param  string|null $include (optional)
+     * @param  string|null $mode Maximum readable characters: auto 15000, full 50000. Outline omits the text. (optional, default to 'auto')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readWork'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readWorkAsync(
+        string $id,
+        ?string $as_of = null,
+        ?string $known_at = null,
+        ?int $depth = null,
+        ?string $include = null,
+        ?string $mode = 'auto',
+        string $contentType = self::contentTypes['readWork'][0]
+    ): PromiseInterface
+    {
+        return $this->readWorkAsyncWithHttpInfo($id, $as_of, $known_at, $depth, $include, $mode, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation readWorkAsyncWithHttpInfo
+     *
+     * Read a work or browse its outline
+     *
+     * @param  string $id A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…) (required)
+     * @param  string|null $as_of Legal date, today by default (optional)
+     * @param  string|null $known_at Knowledge time (ISO date or timestamp), now by default (optional)
+     * @param  int|null $depth Levels of a plan to list, 1 by default (optional)
+     * @param  string|null $include (optional)
+     * @param  string|null $mode Maximum readable characters: auto 15000, full 50000. Outline omits the text. (optional, default to 'auto')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readWork'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function readWorkAsyncWithHttpInfo(
+        string $id,
+        ?string $as_of = null,
+        ?string $known_at = null,
+        ?int $depth = null,
+        ?string $include = null,
+        ?string $mode = 'auto',
+        string $contentType = self::contentTypes['readWork'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Jurisens\Model\WorkReading';
+        $request = $this->readWorkRequest($id, $as_of, $known_at, $depth, $include, $mode, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'readWork'
+     *
+     * @param  string $id A public identifier (art_…, dec_…, ver_…) or a native one (LEGIARTI…, ACCOTEXT…, cir_…, JURITEXT…) (required)
+     * @param  string|null $as_of Legal date, today by default (optional)
+     * @param  string|null $known_at Knowledge time (ISO date or timestamp), now by default (optional)
+     * @param  int|null $depth Levels of a plan to list, 1 by default (optional)
+     * @param  string|null $include (optional)
+     * @param  string|null $mode Maximum readable characters: auto 15000, full 50000. Outline omits the text. (optional, default to 'auto')
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['readWork'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function readWorkRequest(
+        string $id,
+        ?string $as_of = null,
+        ?string $known_at = null,
+        ?int $depth = null,
+        ?string $include = null,
+        ?string $mode = 'auto',
+        string $contentType = self::contentTypes['readWork'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling readWork'
+            );
+        }
+        if ($as_of !== null && !preg_match("/^\\d{4}-\\d{2}-\\d{2}$/", $as_of)) {
+            throw new InvalidArgumentException("invalid value for \"as_of\" when calling DefaultApi.readWork, must conform to the pattern /^\\d{4}-\\d{2}-\\d{2}$/.");
+        }
+        if ($depth !== null && $depth > 5) {
+            throw new InvalidArgumentException('invalid value for "$depth" when calling DefaultApi.readWork, must be smaller than or equal to 5.');
+        }
+        if ($depth !== null && $depth < 0) {
+            throw new InvalidArgumentException('invalid value for "$depth" when calling DefaultApi.readWork, must be bigger than or equal to 0.');
+        }
+
+        $resourcePath = '/v1/works/{id}/read';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $as_of,
+            'as_of', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $known_at,
+            'known_at', // param base name
+            'anyOf&lt;string,string&gt;', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $depth,
+            'depth', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $include,
+            'include', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode,
+            'mode', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation resolve
      *
      * Resolve the references a text cites
@@ -4918,6 +6136,373 @@ class DefaultApi
                 }
             } else {
                 $httpBody = $search_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation searchInDocument
+     *
+     * Find literal or RE2 matches in the whole revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\SearchInDocumentRequest $search_in_document_request search_in_document_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchInDocument'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Jurisens\Model\DocumentMatches|\Jurisens\Model\Problem
+     */
+    public function searchInDocument(
+        \Jurisens\Model\SearchInDocumentRequest $search_in_document_request,
+        string $contentType = self::contentTypes['searchInDocument'][0]
+    ): \Jurisens\Model\DocumentMatches|\Jurisens\Model\Problem
+    {
+        list($response) = $this->searchInDocumentWithHttpInfo($search_in_document_request, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation searchInDocumentWithHttpInfo
+     *
+     * Find literal or RE2 matches in the whole revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\SearchInDocumentRequest $search_in_document_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchInDocument'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Jurisens\Model\DocumentMatches|\Jurisens\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function searchInDocumentWithHttpInfo(
+        \Jurisens\Model\SearchInDocumentRequest $search_in_document_request,
+        string $contentType = self::contentTypes['searchInDocument'][0]
+    ): array
+    {
+        $request = $this->searchInDocumentRequest($search_in_document_request, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\DocumentMatches',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\Jurisens\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Jurisens\Model\DocumentMatches',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\DocumentMatches',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Jurisens\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation searchInDocumentAsync
+     *
+     * Find literal or RE2 matches in the whole revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\SearchInDocumentRequest $search_in_document_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchInDocument'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function searchInDocumentAsync(
+        \Jurisens\Model\SearchInDocumentRequest $search_in_document_request,
+        string $contentType = self::contentTypes['searchInDocument'][0]
+    ): PromiseInterface
+    {
+        return $this->searchInDocumentAsyncWithHttpInfo($search_in_document_request, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation searchInDocumentAsyncWithHttpInfo
+     *
+     * Find literal or RE2 matches in the whole revision named by a citation handle
+     *
+     * @param  \Jurisens\Model\SearchInDocumentRequest $search_in_document_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchInDocument'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function searchInDocumentAsyncWithHttpInfo(
+        \Jurisens\Model\SearchInDocumentRequest $search_in_document_request,
+        string $contentType = self::contentTypes['searchInDocument'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Jurisens\Model\DocumentMatches';
+        $request = $this->searchInDocumentRequest($search_in_document_request, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'searchInDocument'
+     *
+     * @param  \Jurisens\Model\SearchInDocumentRequest $search_in_document_request (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['searchInDocument'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function searchInDocumentRequest(
+        \Jurisens\Model\SearchInDocumentRequest $search_in_document_request,
+        string $contentType = self::contentTypes['searchInDocument'][0]
+    ): Request
+    {
+        // verify the required parameter 'search_in_document_request' is set
+        if ($search_in_document_request === null || (is_array($search_in_document_request) && count($search_in_document_request) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $search_in_document_request when calling searchInDocument'
+            );
+        }
+
+        $resourcePath = '/v1/passages/search';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($search_in_document_request)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($search_in_document_request), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $search_in_document_request;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {

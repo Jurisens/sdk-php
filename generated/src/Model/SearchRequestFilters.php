@@ -382,6 +382,7 @@ class SearchRequestFilters implements ModelInterface, ArrayAccess, JsonSerializa
     public const COURT_CA = 'ca';
     public const COURT_TJ = 'tj';
     public const COURT_TCOM = 'tcom';
+    public const COURT_CPH = 'cph';
     public const COURT_CONSTIT = 'constit';
     public const COURT_TC = 'tc';
     public const COURT_CJEU = 'cjeu';
@@ -563,6 +564,7 @@ class SearchRequestFilters implements ModelInterface, ArrayAccess, JsonSerializa
             self::COURT_CA,
             self::COURT_TJ,
             self::COURT_TCOM,
+            self::COURT_CPH,
             self::COURT_CONSTIT,
             self::COURT_TC,
             self::COURT_CJEU,
@@ -999,7 +1001,7 @@ class SearchRequestFilters implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets court
      *
-     * @param string[]|null $court cc = Cour de cassation, ca = Cours d'appel, tj = Tribunaux judiciaires, tcom = Tribunaux de commerce, constit = Conseil constitutionnel, tc = Tribunal des conflits, cjeu = Cour de justice de l'Union européenne, egc = Tribunal de l'Union européenne, ce = Conseil d'État, caa = Cours administratives d'appel, ta = Tribunaux administratifs, echr = Cour européenne des droits de l’homme, other = Autres juridictions
+     * @param string[]|null $court cc = Cour de cassation, ca = Cours d'appel, tj = Tribunaux judiciaires, tcom = Tribunaux de commerce, cph = Conseils de prud'hommes, constit = Conseil constitutionnel, tc = Tribunal des conflits, cjeu = Cour de justice de l'Union européenne, egc = Tribunal de l'Union européenne, ce = Conseil d'État, caa = Cours administratives d'appel, ta = Tribunaux administratifs, echr = Cour européenne des droits de l’homme, other = Autres juridictions
      *
      * @return $this
      */

@@ -398,6 +398,7 @@ class DecisionSourcesInner implements ModelInterface, ArrayAccess, JsonSerializa
     public const COURT_CA = 'ca';
     public const COURT_TJ = 'tj';
     public const COURT_TCOM = 'tcom';
+    public const COURT_CPH = 'cph';
     public const COURT_CONSTIT = 'constit';
     public const COURT_TC = 'tc';
     public const COURT_CJEU = 'cjeu';
@@ -470,6 +471,7 @@ class DecisionSourcesInner implements ModelInterface, ArrayAccess, JsonSerializa
             self::COURT_CA,
             self::COURT_TJ,
             self::COURT_TCOM,
+            self::COURT_CPH,
             self::COURT_CONSTIT,
             self::COURT_TC,
             self::COURT_CJEU,
